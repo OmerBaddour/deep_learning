@@ -1,7 +1,7 @@
-from deep_learning.op import Op
-from deep_learning.op import MULTIPLY
-from deep_learning.op import PLUS
-from deep_learning.value import Value
+from deep_learning.scalar.op import Op
+from deep_learning.scalar.op import MULTIPLY
+from deep_learning.scalar.op import PLUS
+from deep_learning.scalar.value import Value
 
 class Neuron:
   def __init__(

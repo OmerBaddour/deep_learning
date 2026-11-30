@@ -1,7 +1,7 @@
-from src.deep_learning.value import Value
-from src.deep_learning.op import MULTIPLY
-from src.deep_learning.op import PLUS
-from src.deep_learning.op import TANH
+from src.deep_learning.scalar.value import Value
+from src.deep_learning.scalar.op import MULTIPLY
+from src.deep_learning.scalar.op import PLUS
+from src.deep_learning.scalar.op import TANH
 import pytest
 
 

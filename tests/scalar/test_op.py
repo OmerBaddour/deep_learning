@@ -1,7 +1,7 @@
-from src.deep_learning.op import DIVIDE
-from src.deep_learning.op import Power
-from src.deep_learning.op import MULTIPLY
-from src.deep_learning.op import Op
+from src.deep_learning.scalar.op import DIVIDE
+from src.deep_learning.scalar.op import Power
+from src.deep_learning.scalar.op import MULTIPLY
+from src.deep_learning.scalar.op import Op
 import pytest
 
 

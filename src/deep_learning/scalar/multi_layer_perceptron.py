@@ -1,5 +1,5 @@
-from deep_learning.layer import Layer
-from deep_learning.value import Value
+from deep_learning.scalar.layer import Layer
+from deep_learning.scalar.value import Value
 
 class MultiLayerPerceptron:
   def __init__(

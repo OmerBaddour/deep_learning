@@ -63,15 +63,15 @@ distinct_labels
 # ## Train
 
 # %%
-from deep_learning.layer import get_layer
-from deep_learning.multi_layer_perceptron import MultiLayerPerceptron
-from deep_learning.op import TANH
-from deep_learning.value import Value
+from deep_learning.scalar.layer import get_layer
+from deep_learning.scalar.multi_layer_perceptron import MultiLayerPerceptron
+from deep_learning.scalar.op import TANH
+from deep_learning.scalar.value import Value
 
-from deep_learning.util import xavier_uniform
-from deep_learning.util import zero_all_gradients
-from deep_learning.util import softmax
-from deep_learning.util import cross_entropy
+from deep_learning.scalar.util import xavier_uniform
+from deep_learning.scalar.util import zero_all_gradients
+from deep_learning.scalar.util import softmax
+from deep_learning.scalar.util import cross_entropy
 from datetime import datetime
 
 # %%

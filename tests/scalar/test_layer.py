@@ -3,11 +3,11 @@ import random
 
 import pytest
 
-from src.deep_learning.layer import Layer
-from src.deep_learning.layer import get_layer
-from src.deep_learning.neuron import Neuron
-from src.deep_learning.op import TANH
-from src.deep_learning.value import Value
+from src.deep_learning.scalar.layer import Layer
+from src.deep_learning.scalar.layer import get_layer
+from src.deep_learning.scalar.neuron import Neuron
+from src.deep_learning.scalar.op import TANH
+from src.deep_learning.scalar.value import Value
 
 
 @pytest.fixture
