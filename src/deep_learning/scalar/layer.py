@@ -1,8 +1,8 @@
 from typing import Callable
-from deep_learning.neuron import Neuron
-from deep_learning.op import Op
-from deep_learning.value import Value
-from deep_learning.util import random_uniform
+from deep_learning.scalar.neuron import Neuron
+from deep_learning.scalar.op import Op
+from deep_learning.scalar.value import Value
+from deep_learning.scalar.util import random_uniform
 
 class Layer:
   def __init__(

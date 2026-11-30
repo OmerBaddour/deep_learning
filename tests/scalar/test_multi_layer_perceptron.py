@@ -1,8 +1,8 @@
 import random
-from src.deep_learning.layer import get_layer
-from src.deep_learning.multi_layer_perceptron import MultiLayerPerceptron
-from src.deep_learning.op import TANH
-from src.deep_learning.value import Value
+from src.deep_learning.scalar.layer import get_layer
+from src.deep_learning.scalar.multi_layer_perceptron import MultiLayerPerceptron
+from src.deep_learning.scalar.op import TANH
+from src.deep_learning.scalar.value import Value
 
 
 def mse_loss(

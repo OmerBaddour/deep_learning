@@ -1,12 +1,12 @@
 from typing import Callable
-from src.deep_learning.value import Value
-from src.deep_learning.op import MULTIPLY
-from src.deep_learning.op import PLUS
-from src.deep_learning.util import draw
-from src.deep_learning.util import zero_all_gradients
-from src.deep_learning.util import mean_squared_error
-from src.deep_learning.util import softmax
-from src.deep_learning.util import cross_entropy
+from src.deep_learning.scalar.value import Value
+from src.deep_learning.scalar.op import MULTIPLY
+from src.deep_learning.scalar.op import PLUS
+from src.deep_learning.scalar.util import draw
+from src.deep_learning.scalar.util import zero_all_gradients
+from src.deep_learning.scalar.util import mean_squared_error
+from src.deep_learning.scalar.util import softmax
+from src.deep_learning.scalar.util import cross_entropy
 import pytest
 
 

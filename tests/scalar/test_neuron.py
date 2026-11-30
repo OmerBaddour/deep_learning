@@ -1,5 +1,5 @@
-from src.deep_learning.neuron import Neuron
-from src.deep_learning.op import TANH
+from src.deep_learning.scalar.neuron import Neuron
+from src.deep_learning.scalar.op import TANH
 import pytest
 
 
