@@ -50,3 +50,6 @@ Thumbs.db
 # IDE
 .idea/
 .vscode/
+
+# Local agent worktrees
+.claude/worktrees/
