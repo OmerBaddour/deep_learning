@@ -74,7 +74,7 @@ class PlusAxis(Op):
   
   def forward(self, inputs: list[np.ndarray]) -> np.ndarray:
     assert len(inputs) == self.arity
-    return np.sum(inputs, axis=self.axis)
+    return np.sum(inputs[0], axis=self.axis)
 
   def backward(
       self,
@@ -82,7 +82,10 @@ class PlusAxis(Op):
       output_gradient: np.ndarray,
   ) -> list[np.ndarray]:
     assert len(inputs) == self.arity
-    return [output_gradient]
+    # every element summed into an output gets that output's gradient:
+    # put the summed axis back as size 1, then smear it to the input's shape
+    gradient = np.expand_dims(output_gradient, self.axis)
+    return [np.broadcast_to(gradient, inputs[0].shape)]
 
 
 # TODO: check
@@ -104,6 +107,7 @@ class Minus(Op):
       inputs: list[np.ndarray],
       output_gradient: np.ndarray,
   ) -> list[np.ndarray]:
+    assert len(inputs) == self.arity
 
     def sum_to_shape(gradient: np.ndarray, shape: tuple[int, ...]) -> np.ndarray:
       '''
@@ -115,11 +119,11 @@ class Minus(Op):
       '''
       # sum away axes that numpy added on the left
       while gradient.ndim > len(shape):
-        gradient = -gradient.sum(axis=0)
+        gradient = gradient.sum(axis=0)
       # sum (keeping the axis) wherever the input had size 1 but was stretched
       for axis, size in enumerate(shape):
         if size == 1:
-          gradient = -gradient.sum(axis=axis, keepdims=True)
+          gradient = gradient.sum(axis=axis, keepdims=True)
       return gradient
     
     return [
@@ -194,7 +198,7 @@ class MeanAxis(Op):
 
   def forward(self, inputs: list[np.ndarray]) -> np.ndarray:
     assert len(inputs) == self.arity
-    return np.mean(inputs, axis=self.axis)
+    return np.mean(inputs[0], axis=self.axis)
 
   def backward(
       self,
@@ -202,7 +206,9 @@ class MeanAxis(Op):
       output_gradient: np.ndarray,
   ) -> list[np.ndarray]:
     assert len(inputs) == self.arity
-    return [output_gradient / inputs[0].shape[self.axis]]
+    # same as `PlusAxis`, but each element only counts 1/N towards its mean
+    gradient = np.expand_dims(output_gradient, self.axis)
+    return [np.broadcast_to(gradient, inputs[0].shape) / inputs[0].shape[self.axis]]
 
 
 class Tanh(Op):
@@ -247,14 +253,18 @@ class SoftmaxCrossEntropyMean(Op):
   def to_string(self) -> str:
     return 'softmax_cross_entropy_mean'
 
+  def _softmax(self, a: np.ndarray) -> np.ndarray:
+    ## trick: subtract the max from each value before exponentiation to prevent overflow
+    exponentials = np.exp(a - a.max(axis=1, keepdims=True))
+    exponentials_sum = np.sum(exponentials, axis=1, keepdims=True)
+    return exponentials / exponentials_sum
+
   def forward(self, inputs: list[np.ndarray]) -> np.ndarray:
     a, distribution = inputs
     assert a.shape == distribution.shape
 
     # compute softmax
-    exponentials = np.exp(a)
-    exponentials_sum = np.sum(exponentials, axis=1, keepdims=True)
-    predicted_distribution = exponentials / exponentials_sum
+    predicted_distribution = self._softmax(a)
 
     # compute cross entropy, per sample, then average over the batch
     per_sample_loss = -np.sum(distribution * np.log(predicted_distribution), axis=1)
@@ -269,9 +279,7 @@ class SoftmaxCrossEntropyMean(Op):
     assert a.shape == distribution.shape
 
     # compute softmax
-    exponentials = np.exp(a)
-    exponentials_sum = np.sum(exponentials, axis=1, keepdims=True)
-    predicted_distribution = exponentials / exponentials_sum
+    predicted_distribution = self._softmax(a)
 
     batch_size = a.shape[0]
     return [

@@ -4,8 +4,19 @@ from graphviz import Digraph
 from deep_learning.tensor.tensor import Tensor
 from deep_learning.tensor.op import PlusAxis
 from deep_learning.tensor.op import MINUS
+from deep_learning.tensor.op import SOFTMAX_CROSS_ENTROPY_MEAN
 from deep_learning.tensor.op import Power
 from deep_learning.tensor.op import MeanAxis
+
+
+def _escape(value: object) -> str:
+  '''
+  Escape characters graphviz `record` labels treat as syntax ({ } | < > ")
+  '''
+  text = str(value).replace('\\', '\\\\')
+  for char in '{}|<>"':
+    text = text.replace(char, '\\' + char)
+  return text
 
 
 def draw(root: Tensor) -> Digraph:
@@ -18,7 +29,7 @@ def draw(root: Tensor) -> Digraph:
     if id(v) in seen:
       return
     seen.add(id(v))
-    dot.node(str(id(v)), f'{v.label} | data {v.data} | gradient {v.gradient}', shape='record')
+    dot.node(str(id(v)), f'{_escape(v.label)} | data {_escape(v.data)} | gradient {_escape(v.gradient)}', shape='record')
     if v.op:
       dot.node(str(id(v)) + v.op.to_string(), v.op.to_string())
       dot.edge(str(id(v)) + v.op.to_string(), str(id(v)))
@@ -87,8 +98,18 @@ def mean_squared_error(
 
   tensor_mean = Tensor(
       label='MSE_mean',
-      op=MeanAxis(1),
+      op=MeanAxis(0),
       children=[tensor_plus],
   )
 
   return tensor_mean
+
+def softmax_cross_entropy_mean(
+    outputs: Tensor,
+    predicted_outputs: Tensor,
+) -> Tensor:
+  return Tensor(
+      label='softmax_cross_entropy_mean',
+      op=SOFTMAX_CROSS_ENTROPY_MEAN,
+      children=[predicted_outputs, outputs],
+  )
